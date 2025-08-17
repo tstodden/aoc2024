@@ -8,6 +8,19 @@ func SolvePart2(input string) string {
 	return ""
 }
 
+// CalculateSimilarityScore computes the AoC Day 1 Part 2 similarity score.
+// For each number in the left list, it adds a number * (count of that number in the right list).
 func CalculateSimilarityScore(left []int, right []int) int {
-	return 0
+	freq := make(map[int]int, len(right))
+	for _, v := range right {
+		freq[v] += 1
+	}
+
+	total := 0
+	for _, i := range left {
+		if count, ok := freq[i]; ok {
+			total += i * count
+		}
+	}
+	return total
 }
