@@ -1,11 +1,13 @@
 package day01
 
+import "github.com/tstodden/aoc2024/internal/shared"
+
 // SolvePart2 is a placeholder for Advent of Code 2024 Day 1 Part 2.
 // Provide the puzzle input as a string and return the computed answer.
 // This function currently returns an empty string and should be implemented later.
-func SolvePart2(input string) string {
+func SolvePart2(filePath string, fd shared.FileDispatcher) (int, error) {
 	// TODO: implement Day 1 Part 2 solution
-	return ""
+	return 0, nil
 }
 
 // CalculateSimilarityScore computes the AoC Day 1 Part 2 similarity score.
