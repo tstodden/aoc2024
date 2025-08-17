@@ -1,6 +1,8 @@
 package shared_test
 
 import (
+	"errors"
+	"os"
 	"slices"
 	"testing"
 
@@ -9,42 +11,62 @@ import (
 
 func TestFakeFileDispatcher_GetFileLines(t *testing.T) {
 	tests := []struct {
-		name     string
-		input    string
-		expected []string
+		name         string
+		inputContent string
+		fileName     string
+		expectedGot  []string
+		expectedErr  error
 	}{
 		{
-			name:     "SingleLine",
-			input:    "hello\n",
-			expected: []string{"hello"},
+			name:         "SingleLine",
+			inputContent: "hello\n",
+			fileName:     "input.txt",
+			expectedGot:  []string{"hello"},
+			expectedErr:  nil,
 		},
 		{
-			name:     "MultipleLines",
-			input:    "hello\nworld",
-			expected: []string{"hello", "world"},
+			name:         "MultipleLines",
+			inputContent: "hello\nworld",
+			fileName:     "input.txt",
+			expectedGot:  []string{"hello", "world"},
+			expectedErr:  nil,
 		},
 		{
-			name:     "MultipleLinesEndNewline",
-			input:    "hello\nworld\n",
-			expected: []string{"hello", "world"},
+			name:         "MultipleLinesEndNewline",
+			inputContent: "hello\nworld\n",
+			fileName:     "input.txt",
+			expectedGot:  []string{"hello", "world"},
+			expectedErr:  nil,
 		},
 		{
-			name:     "Whitespace",
-			input:    "hello test\nworld",
-			expected: []string{"hello test", "world"},
+			name:         "Whitespace",
+			inputContent: "hello test\nworld",
+			fileName:     "input.txt",
+			expectedGot:  []string{"hello test", "world"},
+			expectedErr:  nil,
+		},
+		{
+			name:         "FileNotExist",
+			inputContent: "",
+			fileName:     "not-found.txt",
+			expectedGot:  []string{},
+			expectedErr:  os.ErrNotExist,
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			fd := shared.FakeFileDispatcher{
-				FileContents: map[string]string{"input.txt": tt.input},
+				FileContents: map[string]string{"input.txt": tt.inputContent},
 			}
 
-			result := fd.GetFileLines("input.txt")
+			got, err := fd.GetFileLines(tt.fileName)
 
-			if !slices.Equal(result, tt.expected) {
-				t.Errorf("GetFileLines() = %q, want %q", result, tt.expected)
+			if !errors.Is(err, tt.expectedErr) {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if !slices.Equal(got, tt.expectedGot) {
+				t.Errorf("GetFileLines() = %q, want %q", got, tt.expectedGot)
 			}
 		})
 	}
