@@ -1,13 +1,56 @@
 package day01
 
-import "github.com/tstodden/aoc2024/internal/shared"
+import (
+	"fmt"
+	"strconv"
+	"strings"
 
-// SolvePart2 is a placeholder for Advent of Code 2024 Day 1 Part 2.
-// Provide the puzzle input as a string and return the computed answer.
-// This function currently returns an empty string and should be implemented later.
+	"github.com/tstodden/aoc2024/internal/shared"
+)
+
+// SolvePart2 reads the puzzle input file via the provided FileDispatcher,
+// parses two whitespace-separated integer columns, and returns the similarity
+// score per the AoC 2024 Day 1 Part 2 rules.
 func SolvePart2(filePath string, fd shared.FileDispatcher) (int, error) {
-	// TODO: implement Day 1 Part 2 solution
-	return 0, nil
+	lineList, err := fd.GetFileLines(filePath)
+	if err != nil {
+		return 0, err
+	}
+
+	leftInts := make([]int, 0, len(lineList))
+	rightInts := make([]int, 0, len(lineList))
+
+	for _, line := range lineList {
+		fields := strings.Fields(line)
+		if len(fields) == 0 {
+			return 0, fmt.Errorf("%w: empty line", ErrInvalidInput)
+		}
+		if len(fields) != 2 {
+			return 0, fmt.Errorf("%w: %q", ErrInvalidInput, line)
+		}
+
+		left, err := strconv.Atoi(fields[0])
+		if err != nil {
+			return 0, fmt.Errorf("%w: %v", ErrInvalidInput, err)
+		}
+		right, err := strconv.Atoi(fields[1])
+		if err != nil {
+			return 0, fmt.Errorf("%w: %v", ErrInvalidInput, err)
+		}
+
+		leftInts = append(leftInts, left)
+		rightInts = append(rightInts, right)
+	}
+
+	if len(leftInts) == 0 {
+		return 0, fmt.Errorf("%w: empty input", ErrInvalidInput)
+	}
+
+	if len(leftInts) != len(rightInts) {
+		return 0, fmt.Errorf("%w: mismatched column lengths: %d vs %d", ErrInvalidInput, len(leftInts), len(rightInts))
+	}
+
+	return CalculateSimilarityScore(leftInts, rightInts), nil
 }
 
 // CalculateSimilarityScore computes the AoC Day 1 Part 2 similarity score.
