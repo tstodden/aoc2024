@@ -1,6 +1,7 @@
 package day01
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"strconv"
@@ -8,6 +9,9 @@ import (
 
 	"github.com/tstodden/aoc2024/internal/shared"
 )
+
+// ErrInvalidInput is returned when the input file contains malformed lines or values.
+var ErrInvalidInput = errors.New("invalid input")
 
 // SolvePart1 reads the puzzle input file via the provided FileDispatcher,
 // parses two whitespace-separated integer columns, and returns the total
@@ -27,16 +31,16 @@ func SolvePart1(path string, fd shared.FileDispatcher) (int, error) {
 			continue // skip empty lines defensively
 		}
 		if len(fields) != 2 {
-			return 0, fmt.Errorf("invalid input line: %q", line)
+			return 0, fmt.Errorf("%w: %q", ErrInvalidInput, line)
 		}
 
 		left, err := strconv.Atoi(fields[0])
 		if err != nil {
-			return 0, err
+			return 0, fmt.Errorf("%w: %v", ErrInvalidInput, err)
 		}
 		right, err := strconv.Atoi(fields[1])
 		if err != nil {
-			return 0, err
+			return 0, fmt.Errorf("%w: %v", ErrInvalidInput, err)
 		}
 		leftInts = append(leftInts, left)
 		rightInts = append(rightInts, right)

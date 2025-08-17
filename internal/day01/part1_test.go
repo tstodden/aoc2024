@@ -45,6 +45,34 @@ func TestSolvePart1(t *testing.T) {
 			expectedErr: os.ErrNotExist,
 			fileName:    "not-exist.txt",
 		},
+		{
+			name:        "TextValue",
+			input:       "test   2\n",
+			expectedGot: 0,
+			expectedErr: day01.ErrInvalidInput,
+			fileName:    "input.txt",
+		},
+		{
+			name:        "TooManyValuesOnLine",
+			input:       "1   2   3\n",
+			expectedGot: 0,
+			expectedErr: day01.ErrInvalidInput,
+			fileName:    "input.txt",
+		},
+		{
+			name:        "EmptyInput",
+			input:       "\n",
+			expectedGot: 0,
+			expectedErr: day01.ErrInvalidInput,
+			fileName:    "input.txt",
+		},
+		{
+			name:        "MismatchedSizes",
+			input:       "1   2\n3\n",
+			expectedGot: 0,
+			expectedErr: day01.ErrInvalidInput,
+			fileName:    "input.txt",
+		},
 	}
 
 	for _, tt := range tests {
