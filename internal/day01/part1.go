@@ -1,17 +1,52 @@
 package day01
 
 import (
+	"fmt"
 	"slices"
+	"strconv"
+	"strings"
 
 	"github.com/tstodden/aoc2024/internal/shared"
 )
 
-// SolvePart1 is a placeholder for Advent of Code 2024 Day 1 Part 1.
-// Provide the puzzle input as a string and return the computed answer.
-// This function currently returns an empty string and should be implemented later.
-func SolvePart1(input string, fd shared.FileDispatcher) (int, error) {
-	// TODO: implement Day 1 Part 1 solution
-	return 0, nil
+// SolvePart1 reads the puzzle input file via the provided FileDispatcher,
+// parses two whitespace-separated integer columns, and returns the total
+// distance per the AoC 2024 Day 1 Part 1 rules.
+func SolvePart1(path string, fd shared.FileDispatcher) (int, error) {
+	lineList, err := fd.GetFileLines(path)
+	if err != nil {
+		return 0, err
+	}
+
+	leftInts := make([]int, 0, len(lineList))
+	rightInts := make([]int, 0, len(lineList))
+
+	for _, line := range lineList {
+		fields := strings.Fields(line)
+		if len(fields) == 0 {
+			continue // skip empty lines defensively
+		}
+		if len(fields) != 2 {
+			return 0, fmt.Errorf("invalid input line: %q", line)
+		}
+
+		left, err := strconv.Atoi(fields[0])
+		if err != nil {
+			return 0, err
+		}
+		right, err := strconv.Atoi(fields[1])
+		if err != nil {
+			return 0, err
+		}
+		leftInts = append(leftInts, left)
+		rightInts = append(rightInts, right)
+	}
+
+	if len(leftInts) != len(rightInts) {
+		return 0, fmt.Errorf("mismatched column lengths: %d vs %d", len(leftInts), len(rightInts))
+	}
+
+	return CalculateDistance(leftInts, rightInts), nil
 }
 
 // CalculateDistance computes the total distance between two lists.
