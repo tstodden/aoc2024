@@ -7,3 +7,7 @@ func SolvePart1(input string) string {
 	// TODO: implement Day 1 Part 1 solution
 	return ""
 }
+
+func CalculateDistance(first []int, second []int) int {
+	return 0
+}
