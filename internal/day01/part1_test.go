@@ -73,6 +73,13 @@ func TestSolvePart1(t *testing.T) {
 			expectedErr: day01.ErrInvalidInput,
 			fileName:    "input.txt",
 		},
+		{
+			name:        "EmptyLine",
+			input:       "1   3\n\n4   6",
+			expectedGot: 0,
+			expectedErr: day01.ErrInvalidInput,
+			fileName:    "input.txt",
+		},
 	}
 
 	for _, tt := range tests {

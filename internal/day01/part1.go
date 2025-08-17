@@ -28,7 +28,7 @@ func SolvePart1(path string, fd shared.FileDispatcher) (int, error) {
 	for _, line := range lineList {
 		fields := strings.Fields(line)
 		if len(fields) == 0 {
-			continue // skip empty lines defensively
+			return 0, fmt.Errorf("%w: empty line", ErrInvalidInput)
 		}
 		if len(fields) != 2 {
 			return 0, fmt.Errorf("%w: %q", ErrInvalidInput, line)
@@ -46,8 +46,12 @@ func SolvePart1(path string, fd shared.FileDispatcher) (int, error) {
 		rightInts = append(rightInts, right)
 	}
 
+	if len(leftInts) == 0 {
+		return 0, fmt.Errorf("%w: empty input", ErrInvalidInput)
+	}
+
 	if len(leftInts) != len(rightInts) {
-		return 0, fmt.Errorf("mismatched column lengths: %d vs %d", len(leftInts), len(rightInts))
+		return 0, fmt.Errorf("%w: mismatched column lengths: %d vs %d", ErrInvalidInput, len(leftInts), len(rightInts))
 	}
 
 	return CalculateDistance(leftInts, rightInts), nil
