@@ -8,7 +8,7 @@ import (
 )
 
 func main() {
-	result, err := day01.SolvePart1("inputs/day01.txt", shared.ConcreteFileDispatcher{})
+	result, err := day01.SolvePart2("inputs/day01.txt", shared.ConcreteFileDispatcher{})
 	if err != nil {
 		fmt.Printf("Error: %v\n", err)
 		return
