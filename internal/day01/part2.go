@@ -7,3 +7,7 @@ func SolvePart2(input string) string {
 	// TODO: implement Day 1 Part 2 solution
 	return ""
 }
+
+func CalculateSimilarityScore(left []int, right []int) int {
+	return 0
+}
