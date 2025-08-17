@@ -1,29 +1,63 @@
 package day01_test
 
 import (
+	"errors"
+	"os"
 	"testing"
 
 	"github.com/tstodden/aoc2024/internal/day01"
+	"github.com/tstodden/aoc2024/internal/shared"
 )
 
 func TestSolvePart1(t *testing.T) {
 	tests := []struct {
-		name     string
-		input    string
-		expected string
+		name        string
+		input       string
+		expectedGot int
+		expectedErr error
+		fileName    string
 	}{
 		{
-			name:     "example case",
-			input:    "",
-			expected: "",
+			name:        "SingleDigits",
+			input:       "1   4\n2   5\n3   6\n",
+			expectedGot: 9,
+			expectedErr: nil,
+			fileName:    "input.txt",
+		},
+		{
+			name:        "MultipleDigits",
+			input:       "11   14\n12   15\n23   26\n",
+			expectedGot: 9,
+			expectedErr: nil,
+			fileName:    "input.txt",
+		},
+		{
+			name:        "MixedDigits",
+			input:       "1   14\n2   15\n3   16\n",
+			expectedGot: 39,
+			expectedErr: nil,
+			fileName:    "input.txt",
+		},
+		{
+			name:        "FileNotExists",
+			input:       "",
+			expectedGot: 0,
+			expectedErr: os.ErrNotExist,
+			fileName:    "not-exist.txt",
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			result := day01.SolvePart1(tt.input)
-			if result != tt.expected {
-				t.Errorf("SolvePart1() = %v, want %v", result, tt.expected)
+			fd := shared.FakeFileDispatcher{FileContents: map[string]string{"input.txt": tt.input}}
+
+			result, err := day01.SolvePart1(tt.fileName, fd)
+
+			if !errors.Is(err, tt.expectedErr) {
+				t.Fatalf("unexpected error: got %v, want %v", err, tt.expectedErr)
+			}
+			if result != tt.expectedGot {
+				t.Errorf("SolvePart1() = %v, want %v", result, tt.expectedGot)
 			}
 		})
 	}
