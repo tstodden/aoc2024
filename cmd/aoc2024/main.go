@@ -3,12 +3,12 @@ package main
 import (
 	"fmt"
 
-	"github.com/tstodden/aoc2024/internal/day01"
+	"github.com/tstodden/aoc2024/internal/day02"
 	"github.com/tstodden/aoc2024/internal/shared"
 )
 
 func main() {
-	result, err := day01.SolvePart2("inputs/day01.txt", shared.ConcreteFileDispatcher{})
+	result, err := day02.SolvePart1("inputs/day02.txt", shared.ConcreteFileDispatcher{})
 	if err != nil {
 		fmt.Printf("Error: %v\n", err)
 		return
