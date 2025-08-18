@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+
+	"github.com/tstodden/aoc2024/internal/shared"
 )
 
 // ErrInvalidReport is returned when a report is not formatted properly.
@@ -15,6 +17,10 @@ const (
 	dirIncreasing
 	dirDecreasing
 )
+
+func SolvePart1(filePath string, fd shared.FileDispatcher) (int, error) {
+	return 0, nil
+}
 
 // IsSafe determines whether a report (a space-separated list of integers)
 // is safe, according to AoC 2024 Day 2 Part 1 rules:
