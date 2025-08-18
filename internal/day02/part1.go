@@ -18,6 +18,7 @@ const (
 	dirDecreasing
 )
 
+// SolvePart1 processes the input file to count lines that meet the safety criteria.
 func SolvePart1(filePath string, fd shared.FileDispatcher) (int, error) {
 	lineList, err := fd.GetFileLines(filePath)
 	if err != nil {
