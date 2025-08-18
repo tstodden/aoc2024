@@ -19,7 +19,25 @@ const (
 )
 
 func SolvePart1(filePath string, fd shared.FileDispatcher) (int, error) {
-	return 0, nil
+	lineList, err := fd.GetFileLines(filePath)
+	if err != nil {
+		return 0, err
+	}
+	if len(lineList) == 0 {
+		return 0, fmt.Errorf("%w: empty input", ErrInvalidReport)
+	}
+
+	count := 0
+	for _, line := range lineList {
+		isSafe, err := IsSafe(line)
+		if err != nil {
+			return 0, err
+		}
+		if isSafe {
+			count += 1
+		}
+	}
+	return count, nil
 }
 
 // IsSafe determines whether a report (a space-separated list of integers)
