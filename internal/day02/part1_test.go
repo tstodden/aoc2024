@@ -18,7 +18,7 @@ func TestSolvePart1(t *testing.T) {
 		expectedErr error
 	}{
 		{
-			name:        "SafeDecreasing",
+			name:        "MultipleReports",
 			fileContent: "7 6 4 2 1\n1 2 7 8 9\n9 7 6 2 1\n1 3 2 4 5\n8 6 4 4 1\n1 3 6 7 9\n",
 			filePath:    "input.txt",
 			expectedGot: 2,
@@ -57,7 +57,7 @@ func TestSolvePart1(t *testing.T) {
 				t.Fatalf("unexpected error: got %v, want %v", err, tt.expectedErr)
 			}
 			if got != tt.expectedGot {
-				t.Errorf("IsSafe() = %v, want %v", got, tt.expectedGot)
+				t.Errorf("TestSolvePart1() = %v, want %v", got, tt.expectedGot)
 			}
 		})
 	}
