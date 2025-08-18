@@ -52,15 +52,24 @@ func IsSafe(report string) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	if len(levelList) == 1 {
-		return true, nil
+	return isSafeLevels(levelList), nil
+}
+
+// isSafeLevels determines if a list of levels follows strict monotonicity
+// and adjacent differences are within bounds.
+func isSafeLevels(levels []int) bool {
+	if len(levels) == 1 {
+		return true
 	}
 
 	dir := dirUnknown
-	for i := 1; i < len(levelList); i++ {
-		levelDiff := levelList[i] - levelList[i-1]
-		if levelDiff < -3 || levelDiff == 0 || levelDiff > 3 {
-			return false, nil
+	for i := 1; i < len(levels); i++ {
+		levelDiff := levels[i] - levels[i-1]
+		if levelDiff == 0 {
+			return false
+		}
+		if levelDiff < -3 || levelDiff > 3 {
+			return false
 		}
 
 		if dir == dirUnknown {
@@ -70,17 +79,15 @@ func IsSafe(report string) (bool, error) {
 				dir = dirDecreasing
 			}
 		} else {
-			// Must maintain the same direction.
 			if dir == dirIncreasing && levelDiff < 0 {
-				return false, nil
+				return false
 			}
 			if dir == dirDecreasing && levelDiff > 0 {
-				return false, nil
+				return false
 			}
 		}
 	}
-
-	return true, nil
+	return true
 }
 
 // parseReport converts a space-separated string of integers into a slice of ints.

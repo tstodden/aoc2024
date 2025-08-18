@@ -35,13 +35,13 @@ func TestIsSafeWithDampener(t *testing.T) {
 		{
 			name:        "SafeChangeDirection",
 			input:       "1 3 2 4 5",
-			expectedGot: false,
+			expectedGot: true,
 			expectedErr: nil,
 		},
 		{
 			name:        "SafeLevel",
 			input:       "8 6 4 4 1",
-			expectedGot: false,
+			expectedGot: true,
 			expectedErr: nil,
 		},
 		{
@@ -72,7 +72,7 @@ func TestIsSafeWithDampener(t *testing.T) {
 				t.Fatalf("unexpected error: got %v, want %v", err, tt.expectedErr)
 			}
 			if got != tt.expectedGot {
-				t.Errorf("IsSafe() = %v, want %v", got, tt.expectedGot)
+				t.Errorf("IsSafeWithDampener() = %v, want %v", got, tt.expectedGot)
 			}
 		})
 	}
