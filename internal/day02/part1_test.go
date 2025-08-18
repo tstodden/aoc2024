@@ -9,51 +9,70 @@ import (
 
 func TestIsSafe(t *testing.T) {
 	tests := []struct {
-		name     string
-		report   string
-		expected bool
+		name        string
+		input       string
+		expectedGot bool
+		expectedErr error
 	}{
 		{
-			name:     "SafeDecreasing",
-			report:   "7 6 4 2 1",
-			expected: true,
+			name:        "SafeDecreasing",
+			input:       "7 6 4 2 1",
+			expectedGot: true,
+			expectedErr: nil,
 		},
 		{
-			name:     "UnsafeIncreaseTooHigh",
-			report:   "1 2 7 8 9",
-			expected: false,
+			name:        "UnsafeIncreaseTooHigh",
+			input:       "1 2 7 8 9",
+			expectedGot: false,
+			expectedErr: nil,
 		},
 		{
-			name:     "UnsafeDecreasing",
-			report:   "9 7 6 2 1",
-			expected: false,
+			name:        "UnsafeDecreasing",
+			input:       "9 7 6 2 1",
+			expectedGot: false,
+			expectedErr: nil,
 		},
 		{
-			name:     "UnsafeChangeDirection",
-			report:   "1 3 2 4 5",
-			expected: false,
+			name:        "UnsafeChangeDirection",
+			input:       "1 3 2 4 5",
+			expectedGot: false,
+			expectedErr: nil,
 		},
 		{
-			name:     "UnsafeLevel",
-			report:   "8 6 4 4 1",
-			expected: false,
+			name:        "UnsafeLevel",
+			input:       "8 6 4 4 1",
+			expectedGot: false,
+			expectedErr: nil,
 		},
 		{
-			name:     "SafeIncreasing",
-			report:   "1 3 6 7 9",
-			expected: true,
+			name:        "SafeIncreasing",
+			input:       "1 3 6 7 9",
+			expectedGot: true,
+			expectedErr: nil,
+		},
+		{
+			name:        "ErrEmptyReport",
+			input:       "",
+			expectedGot: false,
+			expectedErr: day02.ErrInvalidReport,
+		},
+		{
+			name:        "ErrTextValue",
+			input:       "1 two 3",
+			expectedGot: false,
+			expectedErr: day02.ErrInvalidReport,
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := day02.IsSafe(tt.report)
+			got, err := day02.IsSafe(tt.input)
 
-			if !errors.Is(err, nil) {
-				t.Fatalf("unexpected error: %v", err)
+			if !errors.Is(err, tt.expectedErr) {
+				t.Fatalf("unexpected error: got %v, want %v", err, tt.expectedErr)
 			}
-			if got != tt.expected {
-				t.Errorf("IsSafe() = %v, want %v", got, tt.expected)
+			if got != tt.expectedGot {
+				t.Errorf("IsSafe() = %v, want %v", got, tt.expectedGot)
 			}
 		})
 	}
