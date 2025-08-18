@@ -34,15 +34,7 @@ func IsSafe(report string) (bool, error) {
 	dir := dirUnknown
 	for i := 1; i < len(levelList); i++ {
 		levelDiff := levelList[i] - levelList[i-1]
-		if levelDiff == 0 {
-			return false, nil
-		}
-
-		levelDiffAbs := levelDiff
-		if levelDiffAbs < 0 {
-			levelDiffAbs = -levelDiffAbs
-		}
-		if levelDiffAbs < 1 || levelDiffAbs > 3 {
+		if levelDiff < -3 || levelDiff == 0 || levelDiff > 3 {
 			return false, nil
 		}
 
