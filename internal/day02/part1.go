@@ -1,8 +1,19 @@
 package day02
 
 import (
+	"errors"
+	"fmt"
 	"strconv"
 	"strings"
+)
+
+// ErrInvalidReport is returned when a report is not formatted properly.
+var ErrInvalidReport = errors.New("invalid report format")
+
+const (
+	dirUnknown int = iota
+	dirIncreasing
+	dirDecreasing
 )
 
 // IsSafe determines whether a report (a space-separated list of integers)
@@ -10,60 +21,66 @@ import (
 //   - Levels must be strictly monotonic: all increasing or all decreasing.
 //   - Each adjacent difference must be between 1 and 3 inclusive.
 //
-// Parsing errors result in an unsafe report (false).
-func IsSafe(report string) bool {
-	fields := strings.Fields(report)
-	if len(fields) == 0 {
-		return false
+// Parsing errors return false with ErrInvalidReport.
+func IsSafe(report string) (bool, error) {
+	levelList, err := parseReport(report)
+	if err != nil {
+		return false, err
+	}
+	if len(levelList) == 1 {
+		return true, nil
 	}
 
-	levels := make([]int, len(fields))
-	for i, f := range fields {
-		v, err := strconv.Atoi(f)
-		if err != nil {
-			return false
-		}
-		levels[i] = v
-	}
-
-	if len(levels) == 1 {
-		// Single value is trivially monotonic and differences are vacuously within range.
-		return true
-	}
-
-	// Determine a direction from the first non-zero diff and validate all diffs.
-	// dir: +1 for increasing, -1 for decreasing, 0 unknown yet.
-	dir := 0
-	for i := 1; i < len(levels); i++ {
-		diff := levels[i] - levels[i-1]
-		if diff == 0 {
-			return false
+	dir := dirUnknown
+	for i := 1; i < len(levelList); i++ {
+		levelDiff := levelList[i] - levelList[i-1]
+		if levelDiff == 0 {
+			return false, nil
 		}
 
-		abs := diff
-		if abs < 0 {
-			abs = -abs
+		levelDiffAbs := levelDiff
+		if levelDiffAbs < 0 {
+			levelDiffAbs = -levelDiffAbs
 		}
-		if abs < 1 || abs > 3 {
-			return false
+		if levelDiffAbs < 1 || levelDiffAbs > 3 {
+			return false, nil
 		}
 
-		if dir == 0 {
-			if diff > 0 {
-				dir = 1
+		if dir == dirUnknown {
+			if levelDiff > 0 {
+				dir = dirIncreasing
 			} else {
-				dir = -1
+				dir = dirDecreasing
 			}
 		} else {
 			// Must maintain the same direction.
-			if dir == 1 && diff < 0 {
-				return false
+			if dir == dirIncreasing && levelDiff < 0 {
+				return false, nil
 			}
-			if dir == -1 && diff > 0 {
-				return false
+			if dir == dirDecreasing && levelDiff > 0 {
+				return false, nil
 			}
 		}
 	}
 
-	return true
+	return true, nil
+}
+
+// parseReport converts a space-separated string of integers into a slice of ints.
+// It returns ErrInvalidReport if any parsing error occurs or if the input is empty.
+func parseReport(report string) ([]int, error) {
+	fields := strings.Fields(report)
+	if len(fields) == 0 {
+		return nil, fmt.Errorf("%w: empty report", ErrInvalidReport)
+	}
+
+	levelList := make([]int, len(fields))
+	for i, level := range fields {
+		levelInt, err := strconv.Atoi(level)
+		if err != nil {
+			return nil, fmt.Errorf("%w: %v", ErrInvalidReport, err)
+		}
+		levelList[i] = levelInt
+	}
+	return levelList, nil
 }

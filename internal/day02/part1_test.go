@@ -1,6 +1,7 @@
 package day02_test
 
 import (
+	"errors"
 	"testing"
 
 	"github.com/tstodden/aoc2024/internal/day02"
@@ -46,7 +47,12 @@ func TestIsSafe(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := day02.IsSafe(tt.report); got != tt.expected {
+			got, err := day02.IsSafe(tt.report)
+
+			if !errors.Is(err, nil) {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if got != tt.expected {
 				t.Errorf("IsSafe() = %v, want %v", got, tt.expected)
 			}
 		})
